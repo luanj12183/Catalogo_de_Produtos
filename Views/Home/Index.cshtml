@@ -1,8 +1,38 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Lista de Produtos";
+
+
+var nomes = ViewBag.NomesProdutos as List<string>;
+var precos = ViewBag.PrecosProdutos as List<double>;
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h2>Produtos</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Preço</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < nomes.Count; i ++)
+            {
+
+            bool ehBarato = precos[i] < 100.00;
+
+             <tr style="@(ehBarato ? "background-color: #d4edda; color: #1bb53f;" : "")">   
+                <td>@(i + 1)</td>
+                <td>@nomes[i]</td>
+                <td>@precos[i].ToString("C")</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="alert alert-info mt-3">
+        <strong>Total: @nomes.Count produtos</strong>
+    </div>
 </div>
