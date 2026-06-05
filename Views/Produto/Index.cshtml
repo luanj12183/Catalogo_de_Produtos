@@ -19,11 +19,9 @@
         <tbody>
             @for (int i = 0; i < nomes.Count; i++)
             {
-                // Força o preço a ser lido corretamente como double
                 double precoAtual = precos[i];
                 bool ehBarato = precoAtual < 100.00;
 
-                // Estilo forçado na mão para garantir que o navegador pinte a linha
                 string estiloLinha = ehBarato ? "background-color: #d4edda !important; color: #155724 !important; font-weight: bold;" : "";
 
                 <tr style="@estiloLinha">   
