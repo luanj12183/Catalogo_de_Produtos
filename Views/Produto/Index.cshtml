@@ -1,33 +1,36 @@
 ﻿@{
     ViewData["Title"] = "Lista de Produtos";
 
-
-var nomes = ViewBag.NomesProdutos as List<string>;
-var precos = ViewBag.PrecosProdutos as List<double>;
+    var nomes = ViewBag.NomesProdutos as List<string>;
+    var precos = ViewBag.PrecosProdutos as List<double>;
 }
 
-<div class="text-center">
+<div class="container text-center mt-4">
     <h2>Produtos</h2>
 
     <table class="table table-bordered">
         <thead>
             <tr>
-                <th>#</th>
-                <th>Nome</th>
-                <th>Preço</th>
+                <th style="width: 10%;">#</th>
+                <th style="width: 60%;">Nome</th>
+                <th style="width: 30%;">Preço</th>
             </tr>
         </thead>
         <tbody>
-            @for (int i = 0; i < nomes.Count; i ++)
+            @for (int i = 0; i < nomes.Count; i++)
             {
+                // Força o preço a ser lido corretamente como double
+                double precoAtual = precos[i];
+                bool ehBarato = precoAtual < 100.00;
 
-            bool ehBarato = precos[i] < 100.00;
+                // Estilo forçado na mão para garantir que o navegador pinte a linha
+                string estiloLinha = ehBarato ? "background-color: #d4edda !important; color: #155724 !important; font-weight: bold;" : "";
 
-             <tr style="@(ehBarato ? "background-color: #d4edda; color: #1bb53f;" : "")">   
-                <td>@(i + 1)</td>
-                <td>@nomes[i]</td>
-                <td>@precos[i].ToString("C")</td>
-            </tr>
+                <tr style="@estiloLinha">   
+                    <td>@(i + 1)</td>
+                    <td>@nomes[i]</td>
+                    <td>R$ @precoAtual.ToString("N2")</td>
+                </tr>
             }
         </tbody>
     </table>
